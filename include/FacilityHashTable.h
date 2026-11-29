@@ -38,6 +38,10 @@ class FacilityHashTable{
         bool insert(const Facility& facility);
         Facility* search(const string& id);
 
+        void searchByName(const string& name);
+        void searchByCategory(const string& category);
+        void displayCategoryReport();
+
 
         void displayAll();
         void displayDiagnostics();

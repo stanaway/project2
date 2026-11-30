@@ -10,7 +10,6 @@ using namespace std;
 
 void displayMenu(){
 
-
     cout << "---------------------------- Smart Campus Navigation and Facility Analytics System ----------------------------" << endl;
     cout << "1. View all facilities" << endl;
     cout << "2. Search facility by ID" << endl;
@@ -35,17 +34,22 @@ void displayMenu(){
 
 }
 
-int main(){
+int main(int argc, char* argv[]){
+    string folder = "data/";
+    if(argc > 1){
+        folder = string(argv[1]) + "/";
+    }
 
     FacilityHashTable facilityHTable;
     FacilityManager facilityManager;
     DepartmentTree deptTree;
     CampusGraph campusGraph;
 
-    facilityManager.loadFacilities("data/facilities.txt", facilityHTable);
-    deptTree.loadFromFile("data/departments.txt");
-    campusGraph.loadBuildings("data/buildings.txt");
-    campusGraph.loadConnections("data/connections.txt");
+    campusGraph.loadBuildings(folder + "buildings.txt");
+    campusGraph.loadConnections(folder + "connections.txt");
+    facilityManager.loadFacilities(folder + "facilities.txt", facilityHTable);
+    deptTree.loadFromFile(folder + "departments.txt");
+    
 
     int choice = 0;
 

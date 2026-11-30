@@ -2,20 +2,29 @@ Zeynep Cansu:
 - Developed the Facility class and its constructors, getters, setters, and display function.
 - Designed and implemented the custom FacilityHashtable using separate chaining.
 - Implemented the custom hash function, facility ID validation, case normalization, insertion, searching, duplicate detection, and collision counting.
+- Implemented searching for a facility by ID, name, and category.
 - Developed the FacilityManager class to load and validate facility records from the input data file ‘facilities.txt’.
 - Implemented error reporting with filenames, line numbers, and rejection reasons.
-- Integrated the functionalities from Facility, FacilityHashtable, and FacilityManager classes into main.cpp.
+- Integrated the functionalities from the Facility, FacilityHashtable, and FacilityManager classes into main.cpp.
 - Contributed to the design_document.txt and README.txt.
-- Commit the Facility, FacilityHashtable, and FacilityManager header and implementation files to GitHub.
+- Commit the Facility, FacilityHashTable, and FacilityManager header and implementation files to GitHub.
 - Created the .gitignore file (used the C++ template GitHub offers).
+Final reflection: My main focus was implementing the Facility, FacilityHashTable, and FacilityManager classes. While testing my code, I found a bug in FacilityManager::eraseWhiteSpace(). Instead of removing the whitespace from the end of a string, it was moving the beginning boundary forward instead. After looking over the code, I realized that the wrong variable was being updated, and changed it to the correct one. I reviewed both of my team members’ code throughout the whole project, and we worked on main.cpp together.
 
 Emma Stanaway:
 - Implemented CampusGraph.h and CampusGraph.cpp
 - Implemented building and connection loading
 - Implemented breadth first search algorithm for displaying all reachable buildings
 - Implemented an adjacency list structure to represent campus layout and connection degrees
+- Implemented a breadth first search algorithm to find shortest path
+- Implemented a graph connectivity report function to calculate and print total buildings, connections, highest degree buildings, isolated buildings, and connected components.
+- Integrated the functionalities above into main.cpp
+- Contributed to the readme and the design document
+- Created test data .txt files to test the given test cases
+- Tested code to meet criteria of given test cases
+Final reflection: I mostly focused on implementing the CampusGraph class. During testing, I found and fixed a bug in CampusGraph::findShortestPath() where starting and ending at the same building didn’t return early, causing the path output to print twice. I reviewed code from both my team members throughout the whole project, especially the main.cpp file.
 
-Gabriela Magana - Department Tree: 
+Gabriela Magana - Department Tree:
 - Implemented DepartmentTree.h and DepartmentTree.cpp.
 - Implemented department nodes with parent pointers and child collections.
 - Implemented loading department relationships from a text file.
@@ -23,4 +32,9 @@ Gabriela Magana - Department Tree:
 - Implemented case-insensitive department search.
 - Implemented hierarchy display and preorder traversal.
 - Implemented recursive cleanup and empty-tree checking.
-
+-Implemented postorder and level-order traversals.
+-Implemented department statistics, including total departments, leaf departments, and tree -height.
+-Implemented recursive cleanup and empty-tree checking.
+-Implemented loading summaries with accepted and rejected record counts.
+-Resolved DepartmentTree header merge conflicts while maintaining compatibility with team updates.
+Final Reflection: I was in charge of the Department Tree implementation , insertion, searching, hierarchy display, traversal function and tree statistics. Reviewing the code and its integrations with the main menu. Bugs were found and fixed changing the declarations. Like one on the DepartmentTree.cpp I added the declarations to the DepartmentTree.h file and made sure both files were consistent. This project definitely helped me to understand the implementation and foundations of trees and Github.

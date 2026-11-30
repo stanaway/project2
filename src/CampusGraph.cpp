@@ -327,17 +327,177 @@ void CampusGraph::findReachable(const string& startName) const
     cout << "Reachable: " << reachableCount << " of " << buildings.size() << " buildings." << endl; //print reachable info
 }
 
+//finds shortest path between start and dest building using bfs
 void CampusGraph::findShortestPath(const string& startName, const string& destName) const
 {
-    //todo: get building indexes for startName and destName
-    //todo: set up bfs queue, visited vector, parent tracking vector
-    //todo: push start index to queue and mark as visited
-    //todo: bfs loop
-    //todo: trace parent tracking vector backwards
-    //todo: print output
+    int startGraphIndex = findBuildingIndex(startName);
+    int destGraphIndex = findBuildingIndex(destName);
+
+    //check if start or dest buildings exist
+    if (startGraphIndex == -1) {
+        cout << "[ERROR] Building " << startName << " not found in graph." << endl;
+        return;
+    }
+    if (destGraphIndex == -1) {
+        cout << "[ERROR] Building " << destName << " not found in graph." << endl;
+        return;
+    }
+
+    //if start and destination are same building
+    if (startGraphIndex == destGraphIndex) {
+    cout << "\n------ SHORTEST PATH ------" << endl;
+        cout << buildings[startGraphIndex].name << endl;
+        cout << "Number of connections: 0" << endl;
+    }
+
+    vector<bool> visited(buildings.size(), false);  //travk visited nodes
+    vector<int> parent(buildings.size(), -1);       //track parenmt indices to rebuild path
+    queue<int> q;
+
+    //begin bfs search at start index
+    visited[startGraphIndex] = true;
+    q.push(startGraphIndex);
+
+    bool pathFound = false;
+
+    while (!q.empty()) {
+        int cur = q.front();
+        q.pop();
+
+        if (cur == destGraphIndex) {
+            pathFound = true;
+            break;
+        }
+
+        for (const string& neighbor : buildings[cur].neighbors) {
+            int nIndex = findBuildingIndex(neighbor);
+            if (nIndex != -1 && !visited[nIndex]) {
+                //if valid and unvisited neighbor
+                visited[nIndex] = true;
+                parent[nIndex] = cur;   //store parent node index
+                q.push(nIndex);
+            }
+        }
+    }
+
+    //if destination never reached, function hasnt returned yet
+    if (!pathFound && parent[destGraphIndex] != -1) {
+        cout << "\n[ERROR] No path exists between " << buildings[startGraphIndex].name << " and " << destName << "." << endl;
+        return;
+    }
+
+    //reconstruct parh backwards using parent tracking vector
+    vector<int> path;
+    int currNode = destGraphIndex;
+    while (currNode != -1) {
+        path.push_back(currNode);
+        currNode = parent[currNode];
+    }
+
+    cout << "\n------ SHORTEST PATH ------" << endl;
+
+    //print path from start to destination
+    for (int i = static_cast<int>(path.size()) - 1; i >= 0; --i) {
+        cout << buildings[path[i]].name << endl;
+    }
+
+    cout << "Number of connections: " << path.size() - 1 << endl;
 }
 
+//displays graph connectivity report
 void CampusGraph::displayConnectivityReport() const
 {
+    //handle empty graph edge case with zero totals
+    if (buildings.empty()) {
+        cout << "\n------ GRAPH CONNECTIVITY REPORT ------" << endl;
+        cout << "Campus graph is empty." << endl;
+        cout << "Total buildings: 0" << endl;
+        cout << "Total connections: 0" << endl;
+        cout << "Highest degree (0): None" << endl;
+        cout << "Isolated buildings: None" << endl;
+        cout << "Connected components: 0" << endl;
+        return; //returns early after displaying all totals of zero
+    }
 
+    //find max degree
+    size_t maxDegree = 0;
+    for (size_t i = 0; i < buildings.size(); ++i) {
+        if (buildings[i].neighbors.size() > maxDegree) {
+            maxDegree = buildings[i].neighbors.size();
+        }
+    }
+
+    //collect buildings tied for max degree and isolated buildings
+    vector<string> maxDegreeBuildings;
+    vector<string> isolatedBuildings;
+
+    for (size_t i = 0; i < buildings.size(); ++i) {
+        if (buildings[i].neighbors.size() == maxDegree) {
+            maxDegreeBuildings.push_back(buildings[i].name);
+        }
+        if (buildings[i].neighbors.size() == 0) {
+            isolatedBuildings.push_back(buildings[i].name);
+        }
+    }
+
+    //calculate connected components using bfs traversal
+    vector<bool> visited(buildings.size(), false);
+    int componentsCount = 0;
+
+    for (size_t i = 0; i < buildings.size(); ++i) {
+        if (!visited[i]) {
+            componentsCount++;  //new component found!
+            queue<int> q;
+            q.push(static_cast<int>(i));
+            visited[i] = true;
+
+            while (!q.empty()) {
+                int cur = q.front();
+                q.pop();
+
+                for (const string& neighbor : buildings[cur].neighbors) {
+                    int nIndex = findBuildingIndex(neighbor);
+                    if (nIndex != -1 && !visited[nIndex]) {
+                        visited[nIndex] = true;
+                        q.push(nIndex);
+                    }
+                }
+            }
+        }
+    }
+
+    cout << "\n------ GRAPH CONNECTIVITY REPORT ------" << endl;
+    cout << "Total buildings: " << buildings.size() << endl;
+    cout << "Total connections: " << connectionCount << endl;
+
+    //print highest degree building/buildings
+    cout << " Highest degree (" << maxDegree << "):";
+    if (maxDegreeBuildings.empty()) {
+        cout << "None" << endl;
+    }
+    else {
+        for (size_t i = 0; i < maxDegreeBuildings.size(); ++i) {
+            cout << maxDegreeBuildings[i];
+            if (i + 1 < maxDegreeBuildings.size()) {
+                cout << ", ";
+            }
+        }
+        cout << endl;
+    }
+
+    //print isolated building/buildings
+    cout << "Isolated buildings: ";
+    if (isolatedBuildings.empty()) {
+        cout << "None" << endl;
+    }
+    else {
+        for (size_t i = 0; i < isolatedBuildings.size(); ++i) {
+            cout << isolatedBuildings[i];
+            if (i + 1 < isolatedBuildings.size()) {
+                cout << ", ";
+            }
+        }
+        cout << endl;
+    }
+    cout << "Connected components: " << componentsCount << endl;
 }

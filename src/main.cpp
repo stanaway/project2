@@ -10,7 +10,7 @@ using namespace std;
 
 void displayMenu(){
 
-    cout << "---------------------------- Smart Campus Navigation and Facility Analytics System ----------------------------" << endl;
+    cout << "\n---------------------------- Smart Campus Navigation and Facility Analytics System ----------------------------" << endl;
     cout << "1. View all facilities" << endl;
     cout << "2. Search facility by ID" << endl;
     cout << "3. Search facility by name" << endl;
@@ -128,8 +128,29 @@ int main(int argc, char* argv[]){
                 break;
                 }
 
-            case 8:
+            case 8: //find shortest path using bfs
+            {
+                string startBuilding;
+                string destBuilding;
+
+                cout << "Enter starting building name: ";
+                getline(cin, startBuilding);
+                if (startBuilding.empty()) {
+                    cout << "[ERROR] Building name cannot be empty." << endl;
+                    break;
+                }
+
+                cout << "Enter destination building name: ";
+                getline(cin, destBuilding);
+                if (destBuilding.empty()) {
+                    cout << "[ERROR] Building name cannot be empty." << endl;
+                    break;
+                }
+
+                //call campus graph shortest path method
+                campusGraph.findShortestPath(startBuilding, destBuilding);
                 break;
+            }
 
             case 9:
                 break;
@@ -156,7 +177,8 @@ int main(int argc, char* argv[]){
                 facilityHTable.displayCategoryReport();
                 break;
 
-            case 17:
+            case 17:    //graph connectivity report
+                campusGraph.displayConnectivityReport();
                 break;
 
             case 18:

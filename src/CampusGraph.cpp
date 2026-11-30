@@ -471,7 +471,7 @@ void CampusGraph::displayConnectivityReport() const
     cout << "Total connections: " << connectionCount << endl;
 
     //print highest degree building/buildings
-    cout << " Highest degree (" << maxDegree << "):";
+    cout << "Highest degree (" << maxDegree << "): ";
     if (maxDegreeBuildings.empty()) {
         cout << "None" << endl;
     }

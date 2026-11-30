@@ -152,25 +152,81 @@ int main(int argc, char* argv[]){
                 break;
             }
 
+            
             case 9:
+            {
+                string departmentName;
+                string parentName;
+                string errorMessage;
+
+                cout << "Enter new department name: ";
+                getline(cin, departmentName);
+
+                if (departmentName.find_first_not_of(" \t\r\n") == string::npos)
+                {
+                    cout << "[ERROR] Department name cannot be empty." << endl;
+                    break;
+                }
+
+                // Request a parent only if the tree is not empty.
+                if (!deptTree.isEmpty())
+                {
+                    cout << "Enter parent department name: ";
+                    getline(cin, parentName);
+                }
+
+                if (deptTree.addDepartment(departmentName, parentName, errorMessage))
+                {
+                    cout << "Department added successfully!" << endl;
+                }
+                else
+                {
+                    cout << "[ERROR] " << errorMessage << endl;
+                }
+
                 break;
+            }
 
             case 10:
+            {
+                string departmentName;
+
+                cout << "Enter department name to search: ";
+                getline(cin, departmentName);
+
+                if (departmentName.find_first_not_of(" \t\r\n") == string::npos)
+                {
+                    cout << "[ERROR] Department name cannot be empty." << endl;
+                    break;
+                }
+
+                deptTree.searchDepartment(departmentName);
                 break;
+            }
 
             case 11:
+                // department hierarchy.
+                deptTree.displayHierarchy();
                 break;
 
             case 12:
+                // preorder traversal.
+                deptTree.displayPreorder();
                 break;
 
             case 13:
+                // postorder traversal.
+                deptTree.displayPostorder();
                 break;
 
             case 14:
+                // level-order traversal.
+                deptTree.displayLevelOrder();
                 break;
 
             case 15:
+                // department statistics.
+                deptTree.displayStatistics();
                 break;
 
             case 16:

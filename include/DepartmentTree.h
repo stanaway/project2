@@ -71,6 +71,13 @@ private:
     // Releases dynamically allocated nodes.
     void deleteTree(DepartmentNode* node);
 
+    void postorderRecursive(DepartmentNode* current, ostream& output, bool& first) const;
+
+    int countDepartments(DepartmentNode* current) const;
+
+    int countLeaves(DepartmentNode* current) const;
+
+    int getHeight(DepartmentNode* current) const;
 
 public:
     // Constructor and destructor.
@@ -112,6 +119,10 @@ public:
 
     // Checks whether the tree is empty or not.
     bool isEmpty() const;
+
+    void displayPostorder(ostream& output = cout) const;
+    void displayLevelOrder(ostream& output = cout) const;
+    void displayStatistics(ostream& output = cout) const;
 };
 
 

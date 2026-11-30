@@ -1,18 +1,19 @@
 Smart Campus Navigation and Facility Analytics System - Emma Stanaway, Gabriela Magana, Zeynep Cansu
-====================================================================
+===================================================================================================================
 
-Description
+1. PROJECT DESCRIPTION
 -------------------------------------------------------------------------------------------------------------------
-The Smart Campus Navigation and Facility Analytics System is a a C++ program that loads campus data from text files and lets a user locate facilities, explore building connections, find routes, browse a department hierarchy, and view summary reports.
+The Smart Campus Navigation and Facility Analytics System is a C++ program that loads campus data from text files and lets a user locate facilities, explore building connections, find routes, browse a department hierarchy, and view summary reports.
 
-The system uses several  data-structures to organize and retrieve information. These include:
+The system uses several data structures to organize and retrieve information. These include:
 A custom hash table for facility lookup by ID.
 An undirected graph for campus buildings and walkways, including Breadth-First Search (BFS).
 A general tree for the academic department hierarchy.
 
-The program load information from the provided input files, validates the data, and allows users to access the system’s features through a menu.
+The program loads information from the provided input files, validates the data, and allows users to access the system’s features through a menu.
 
-Features
+
+2. FEATURES
 -------------------------------------------------------------------------------------------------------------------
 View all facilities
 Search facilities by ID using a custom hash table
@@ -24,19 +25,65 @@ Display the department hierarchy
 Perform preorder traversal
 
 
-Build Instructions
+3. MAIN CLASSES AND MODULES
 -------------------------------------------------------------------------------------------------------------------
-In a Linux terminal, type “ g++ -Iinclude src/*.cpp ” to compile the project and create an executable.
-In CLion IDE, ensure CMakeLists.txt from the repository is present and use the GUI (or Ctrl+F9) to build the project.
+Facility: Stores information about a campus facility, such as its ID, name, category, and building.
+FacilityHashTable: Stores facility records in a custom hash table and can perform searching by facility ID.
+FacilityManager: Loads facility data from a file (data or testdata) and handles facility related searches and reports.
+CampusGraph: Represents campus buildings and their connections using an adjacency list. It can do graph operations such as BFS, shortest path, and connectivity checking.
+DepartmentTree: Represents the department hierarchy and can perform adding, searching, displaying, and traversing departments.
+main.cpp: Loads the data files, creates the main objects, and provides the menu for interacting with the campus system.
 
 
-Run Instructions
+4. DATA STRUCTURES
 -------------------------------------------------------------------------------------------------------------------
-In a Linux terminal, type “ ./a.out “ to run the executable created by the g++ compiler.
-In CLion IDE, ensure CMakeLists.txt from the repository is present and use the GUI (or Shift+F10) to run the project.
+Hash Table and Hash Function:
+
+The FacilityHashtable class uses a custom hash table. The hash function extracts the numeric portion of the facility ID and calculates the bucket index using the formula:
+
+      Bucket Index = numeric ID % capacity
+
+The capacity is initially 15.
+
+The IDs are normalized to uppercase using toupper() before insertion and searching. The program rejects duplicate IDs and keeps the first accepted record.
+
+Collision Handling:
+
+The hash table uses separate chaining to handle collisions. Each bucket points to a linked list of nodes. This allows multiple facilities to be in the same bucket.
+
+There is a collision counter, which increases every time a facility is inserted into a non-empty bucket. Facility records are stored separately in a vector to keep their original insertion order.
+
+========================================
+Graph Representation:
+
+- The CampusGraph class uses an undirected graph to represent campus buildings and map out their walkways.
+- Each node holds a building name string and a vector of neighbor names.
+- Used adjacency list for memory savings and to preserve neighbor order.
+- Connections are undirected and update both building neighbor lists simultaneously.
+- File loading functions reject edge cases.
+
+========================================
+Department Tree
+
+Tree structure: Uses a general tree to organize the university's academic departments. 
+
+Each node contains:
+- The department's name.
+- A pointer to its parent department.
+- A vector containing pointers to its child departments.
 
 
-Directory Layout
+5. INPUT DATA FILES
+-------------------------------------------------------------------------------------------------------------------
+buildings.txt: Contains campus building records
+connections.txt: Contains the connections between buildings
+departments.txt: Contains department records
+facilities.txt: Contains facility records
+
+The original input files are located in the data/ directory. Separate test input files are located in the testdata/ directory.
+
+
+6. DIRECTORY LAYOUT
 -------------------------------------------------------------------------------------------------------------------
 
 Project 2/
@@ -59,7 +106,11 @@ Project 2/
 |	|--connections.txt
 |	|--departments.txt
 |	|--facilities.txt
-|——testdata/ Your own test files
+|——testdata/ Your own test files (the file names are the same but the data in them are different)
+|	|--buildings.txt
+|	|--connections.txt
+|	|--departments.txt
+|	|--facilities.txt
 |——README.txt
 |——CONTRIBUTIONS.txt
 |——design_document.txt
@@ -67,9 +118,16 @@ Project 2/
 |——.gitignore
 
 
-Input Data Files
+7. BUILD INSTRUCTIONS
 -------------------------------------------------------------------------------------------------------------------
-buildings.txt: Contains campus building records
-connections.txt: Contains the connections between buildings
-departments.txt: Contains department records
-facilities.txt: Contains facility records
+In a Linux terminal, type “ g++ -Iinclude src/*.cpp ” to compile the project and create an executable.
+In CLion IDE, ensure CMakeLists.txt from the repository is present and use the GUI (or Ctrl+F9) to build the project.
+
+
+8. RUN INSTRUCTIONS
+-------------------------------------------------------------------------------------------------------------------
+In a Linux terminal, type “ ./a.out “ to run the executable created by the g++ compiler.
+In CLion IDE, ensure CMakeLists.txt from the repository is present and use the GUI (or Shift+F10) to run the project.
+
+
+

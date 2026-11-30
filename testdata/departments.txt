@@ -1,1 +1,14 @@
+### Departments test file
+# DepartmentName|ParentName
+University|NONE
+College of Engineering|University
+College of Science|University
+Computer Science|College of Engineering
+Electrical Engineering|College of Engineering
+Mathematics|College of Science
+Physics|College of Science
 
+college of engineering|University
+Cybersecurity|College of Testing
+College of Testing|NONE
+College of Testing with missing parent name|

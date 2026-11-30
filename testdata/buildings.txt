@@ -1,5 +1,5 @@
-# BuildingName
-Library
+### Buildings test file
+# Valid buildings
 Library
 Student Union
 Science Building
@@ -7,3 +7,6 @@ Engineering Building
 Business Building
 Gym
 Observatory
+
+library
+Engineering Building

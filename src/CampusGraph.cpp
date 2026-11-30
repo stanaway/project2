@@ -62,7 +62,7 @@ void CampusGraph::loadBuildings(const string& fileName, const string& displayFil
         lineNumber++;
         string cleanedLine = trimWhitespace(line);
 
-        if (cleanedLine.empty() || cleanedLine == "#")  //if line empty or comment
+        if (cleanedLine.empty() || cleanedLine[0] == '#')  //if line empty or comment
         {
             continue;
         }
@@ -113,7 +113,7 @@ void CampusGraph::loadConnections(const string& fileName, const string& displayF
         lineNumber++;
         string cleanedLine = trimWhitespace(line);
 
-        if (cleanedLine.empty() || cleanedLine == "#")  //if line empty or comment
+        if (cleanedLine.empty() || cleanedLine[0] == '#')  //if line empty or comment
         {
             continue;
         }
@@ -345,9 +345,10 @@ void CampusGraph::findShortestPath(const string& startName, const string& destNa
 
     //if start and destination are same building
     if (startGraphIndex == destGraphIndex) {
-    cout << "\n------ SHORTEST PATH ------" << endl;
+        cout << "\n------ SHORTEST PATH ------" << endl;
         cout << buildings[startGraphIndex].name << endl;
         cout << "Number of connections: 0" << endl;
+        return;
     }
 
     vector<bool> visited(buildings.size(), false);  //travk visited nodes
@@ -381,7 +382,7 @@ void CampusGraph::findShortestPath(const string& startName, const string& destNa
     }
 
     //if destination never reached, function hasnt returned yet
-    if (!pathFound && parent[destGraphIndex] != -1) {
+    if (!pathFound) {
         cout << "\n[ERROR] No path exists between " << buildings[startGraphIndex].name << " and " << destName << "." << endl;
         return;
     }

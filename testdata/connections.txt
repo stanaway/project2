@@ -1,1 +1,14 @@
+### Connections test file
+# BuildingA|BuildingB
+Library|Student Union
+Library|Business Building
+Student Union|Science Building
+Student Union|Gym
+Science Building|Engineering Building
+Business Building|Gym
 
+Library|Library
+Student Union|Library
+Library|TestBuilding
+Science Building|Engineering Buiilding|Test Building
+TestBuildingNoSeparator

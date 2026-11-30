@@ -1,4 +1,3 @@
-
 #include "DepartmentTree.h"
 
 #include <fstream>

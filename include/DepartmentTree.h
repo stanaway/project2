@@ -1,4 +1,3 @@
-
 #ifndef DEPARTMENTTREE_H
 #define DEPARTMENTTREE_H
 
@@ -44,13 +43,11 @@ private:
         ostream& output,
         bool& first) const;
 
-    // Postorder traversal helper
     void postorderRecursive(
         DepartmentNode* current,
         ostream& output,
         bool& first) const;
 
-    // Department counting helpers
     int countDepartments(DepartmentNode* current) const;
     int countLeaves(DepartmentNode* current) const;
     int getHeight(DepartmentNode* current) const;
@@ -81,12 +78,8 @@ public:
 
     void displayHierarchy(ostream& output = cout) const;
     void displayPreorder(ostream& output = cout) const;
-
-    // Additional traversal functions
     void displayPostorder(ostream& output = cout) const;
     void displayLevelOrder(ostream& output = cout) const;
-
-    // Department statistics
     void displayStatistics(ostream& output = cout) const;
 
     bool isEmpty() const;

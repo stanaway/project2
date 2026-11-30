@@ -1,0 +1,8 @@
+# FacilityID|FacilityName|BuildingName|Category
+F001|Main Reading Room|Library|Library
+f002|Tutoring Center|Library|Tutoring Center
+F001|Duplicate Facility|Library|Classroom
+004|Invalid ID|Library|Classroom
+F003|Unknown Building Facility|Unknown Building|Classroom
+F004|Missing Category|Computer Lab
+F005|Room 101|Business Building|Classroom

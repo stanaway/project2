@@ -4,6 +4,7 @@
 #include <vector>
 #include <cctype>
 #include <string>
+#include <iomanip>
 
 
 using namespace std;
@@ -131,6 +132,132 @@ bool FacilityHashTable::isValidID(const string& id){
 
     return true;
 }
+
+
+void FacilityHashTable::searchByName(const string& name){
+
+    int matchCount = 0;
+
+    for(size_t i = 0; i < facilities.size(); i++){
+        string facilityName = facilities[i].getFacilityName();
+
+        if(facilityName.length() != name.length()){ //if the names have different lengths, it gets skipped
+            continue;
+        }
+
+        bool match = true;
+
+        for(size_t j = 0; j < name.length(); j++){ 
+            if(tolower(static_cast<unsigned char>(facilityName[j])) != tolower(static_cast<unsigned char>(name[j]))){ //compares each character while ignoring capitalization
+                match = false;
+                break;
+            }
+        }
+
+        if(match){
+            facilities[i].display();
+            matchCount++;
+        }
+
+    }
+    cout << "Matches found: " << matchCount << endl;
+
+}
+
+void FacilityHashTable::searchByCategory(const string& category){
+    int matchCount = 0;
+
+    for(size_t i = 0; i < facilities.size(); i++){
+        string facilityCategory = facilities[i].getCategory();
+
+        if(facilityCategory.length() != category.length()){ //if the categories have different lengths, it gets skipped
+            continue;
+        }
+
+        bool match = true;
+
+        for(size_t j = 0; j < category.length(); j++){ 
+            if(tolower(static_cast<unsigned char>(facilityCategory[j])) != tolower(static_cast<unsigned char>(category[j]))){ //compares each character while ignoring capitalization
+                match = false;
+                break;
+            }
+        }
+
+        if(match){
+            facilities[i].display();
+            matchCount++;
+        }
+
+    }
+    cout << "Matches found: " << matchCount << endl;
+
+}
+
+void FacilityHashTable::displayCategoryReport(){
+    
+    if(facilities.empty()){
+        cout << "There are no facilities available to create a facility report!" << endl;
+        cout << "Total Number of Facilities: 0" << endl;
+        return;
+    }
+
+
+    vector<string> categories;
+    vector<int> counts;
+
+    int totalNumOfFacilities = facilities.size();
+
+    for(size_t i = 0; i < facilities.size(); i++){ //goes through every facility in the facilities vector
+        string currCategory = facilities[i].getCategory();// gets the category of the current facility
+        bool found = false;
+
+        for(size_t j = 0; j < categories.size(); j++){//compare the currCategory with categories already stored
+            if(categories[j].length() != currCategory.length()){// if their lengths are not equal, they cannot be equal
+                continue;
+            }
+
+            bool match = true;
+
+            for(size_t k = 0; k < currCategory.length(); k++){//compare each cahr of the 2 category names
+                if(tolower(static_cast<unsigned char>(categories[j][k])) != tolower(static_cast<unsigned char>(currCategory[k]))){ //convert both chars to lowercase before comparing and then compare them
+                    match = false; //if the condition above is satisfied, that means there are different characters, whcih means the categories do not match
+                    break; //stop comparing chars
+                }
+            }
+
+            if(match){ //if all chars matched, this category already exists
+                counts[j]++; //increase the count for this existing category
+                found = true;//change 'found' to true to mark that we found the category
+                break; //stop the search
+            }
+        }
+
+        if(!found){//if category was not found
+            categories.push_back(currCategory);//add its original spelling to the category list
+            counts.push_back(1);
+        }
+    }
+
+    cout << "----- FACILITY CATEGORY REPORT -----"  << endl;
+    for(size_t i = 0; i < categories.size(); i++){
+        double percentage = (static_cast<double>(counts[i]) / totalNumOfFacilities) * 100;
+
+        if(counts[i] == 1){
+            cout << categories[i] << ": " << counts[i] << " facility (" << fixed << setprecision(1) << percentage << "%)" << endl;
+        }
+        
+        else{
+            cout << categories[i] << ": " << counts[i] << " facilities (" << fixed << setprecision(1) << percentage << "%)" << endl;
+
+        }
+
+    }
+
+    cout << "Total facilities: " << totalNumOfFacilities << endl;
+
+
+}
+
 
 void FacilityHashTable::displayAll(){
     for(size_t i = 0; i < facilities.size(); i++){
